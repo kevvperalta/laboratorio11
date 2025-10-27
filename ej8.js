@@ -1,19 +1,22 @@
-//Numeros primos
-const numero = parseInt(prompt("Ingrese un numero para encontrar primos:"));
-let primos = [];
-
-for (let i = 2; i <= numero; i++) {
-    let esPrimo = true;
+//numeros primos en un rango
+function ejecutarEjercicio8() {
+    let n = parseInt(prompt("Ejercicio 8 - Ingrese un numero:"));
+    let primos = "";
     
-    for (let j = 2; j < i; j++) {
-        if (i % j === 0) {
-            esPrimo = false;
-            break;
+    for (let i = 2; i <= n; i++) {
+        let esPrimo = true;
+        for (let j = 2; j < i; j++) {
+            if (i % j === 0) {
+                esPrimo = false;
+                break;
+            }
+        }
+        if (esPrimo) {
+            primos += i + " ";
         }
     }
     
-    if (esPrimo) {
-        primos.push(i);
-    }
+    alert("Ejercicio 8 - Primos hasta " + n + ":\n" + primos);
 }
-alert("Ejercicio 8 - Primos del 1 al " + numero + ":\n" + primos.join(", "));
+
+ejecutarEjercicio8();
